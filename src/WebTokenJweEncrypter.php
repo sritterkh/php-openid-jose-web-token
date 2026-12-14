@@ -39,7 +39,7 @@ final class WebTokenJweEncrypter extends AbstractJweEncrypter
                 ->addRecipient(KeyConverter::toWebTokenForEncryption($recipientKey, $algorithm))
                 ->build();
 
-            return (new CompactSerializer())->serialize($jwe, 0);
+            return new CompactSerializer()->serialize($jwe, 0);
         } catch (Throwable $e) {
             throw new JoseOperationFailedException(
                 \sprintf('Encryption with "%s" / "%s" failed.', $algorithm->value, $contentAlgorithm->value),

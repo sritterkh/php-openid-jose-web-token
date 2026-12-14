@@ -39,7 +39,7 @@ final class WebTokenKeyGeneratorTest extends TestCase
     #[DataProvider('nonRsaSignatureAlgorithms')]
     public function generatedSigningKeysAreRestrictedToTheirAlgorithm(SignatureAlgorithm $algorithm): void
     {
-        $key = (new WebTokenKeyGenerator())->generateSigningKey($algorithm);
+        $key = new WebTokenKeyGenerator()->generateSigningKey($algorithm);
 
         self::assertTrue($key->isPrivate());
         self::assertSame('sig', $key->use());
@@ -51,7 +51,7 @@ final class WebTokenKeyGeneratorTest extends TestCase
     #[Test]
     public function rsaKeysHaveTheConfiguredSize(): void
     {
-        $key = (new WebTokenKeyGenerator(rsaKeySize: 3072))->generateSigningKey(SignatureAlgorithm::PS256, 'client-key-2026');
+        $key = new WebTokenKeyGenerator(rsaKeySize: 3072)->generateSigningKey(SignatureAlgorithm::PS256, 'client-key-2026');
 
         self::assertSame(KeyType::Rsa, $key->type);
         self::assertSame(3072, $key->size());
@@ -77,7 +77,7 @@ final class WebTokenKeyGeneratorTest extends TestCase
     #[Test]
     public function x25519CanBeUsedForKeyAgreement(): void
     {
-        $key = (new WebTokenKeyGenerator(keyAgreementCurve: 'X25519'))->generateEncryptionKey(KeyEncryptionAlgorithm::EcdhEs, ContentEncryptionAlgorithm::A256Gcm);
+        $key = new WebTokenKeyGenerator(keyAgreementCurve: 'X25519')->generateEncryptionKey(KeyEncryptionAlgorithm::EcdhEs, ContentEncryptionAlgorithm::A256Gcm);
 
         self::assertSame(KeyType::OctetKeyPair, $key->type);
         self::assertSame('X25519', $key->curve());

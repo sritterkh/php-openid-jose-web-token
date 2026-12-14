@@ -35,6 +35,6 @@ final class WebTokenJoseProviderTest extends TestCase
     {
         $generator = new WebTokenKeyGenerator(rsaKeySize: 4096);
 
-        self::assertSame($generator, (new WebTokenJoseProvider($generator))->keyGenerator());
+        self::assertSame($generator, new WebTokenJoseProvider($generator)->keyGenerator());
     }
 }

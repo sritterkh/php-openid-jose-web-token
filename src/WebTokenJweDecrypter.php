@@ -33,7 +33,7 @@ final class WebTokenJweDecrypter extends AbstractJweDecrypter
                 AlgorithmMap::contentEncryption($contentAlgorithm),
             ]));
 
-            $jwe = (new CompactSerializer())->unserialize($token);
+            $jwe = new CompactSerializer()->unserialize($token);
             if (!$decrypter->decryptUsingKey($jwe, KeyConverter::toWebTokenForEncryption($key, $algorithm), 0)) {
                 return null;
             }

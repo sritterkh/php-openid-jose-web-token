@@ -53,8 +53,8 @@ final class EncryptionTest extends TestCase
         $key = self::key($algorithm, $contentAlgorithm);
         $recipientKey = $algorithm->isSymmetric() ? $key : $key->toPublic();
 
-        $token = (new WebTokenJweEncrypter())->encrypt('{"email":"alice@example.org"}', $recipientKey, $algorithm, $contentAlgorithm);
-        $decrypted = (new WebTokenJweDecrypter())->decrypt($token, new JwkSet($key), [$algorithm], [$contentAlgorithm]);
+        $token = new WebTokenJweEncrypter()->encrypt('{"email":"alice@example.org"}', $recipientKey, $algorithm, $contentAlgorithm);
+        $decrypted = new WebTokenJweDecrypter()->decrypt($token, new JwkSet($key), [$algorithm], [$contentAlgorithm]);
 
         self::assertSame(TokenFormat::Jwe, TokenFormat::detect($token));
         self::assertSame('{"email":"alice@example.org"}', $decrypted->plaintext);
@@ -65,24 +65,24 @@ final class EncryptionTest extends TestCase
     public function aTamperedCiphertextCannotBeDecrypted(): void
     {
         $key = self::key(KeyEncryptionAlgorithm::RsaOaep256, ContentEncryptionAlgorithm::A256Gcm);
-        $segments = explode('.', (new WebTokenJweEncrypter())->encrypt('secret', $key->toPublic(), KeyEncryptionAlgorithm::RsaOaep256, ContentEncryptionAlgorithm::A256Gcm));
+        $segments = explode('.', new WebTokenJweEncrypter()->encrypt('secret', $key->toPublic(), KeyEncryptionAlgorithm::RsaOaep256, ContentEncryptionAlgorithm::A256Gcm));
         $segments[3] = Base64Url::encode(strrev(Base64Url::decode($segments[3])) . 'x');
 
         $this->expectException(DecryptionFailedException::class);
 
-        (new WebTokenJweDecrypter())->decrypt(implode('.', $segments), new JwkSet($key), [KeyEncryptionAlgorithm::RsaOaep256], [ContentEncryptionAlgorithm::A256Gcm]);
+        new WebTokenJweDecrypter()->decrypt(implode('.', $segments), new JwkSet($key), [KeyEncryptionAlgorithm::RsaOaep256], [ContentEncryptionAlgorithm::A256Gcm]);
     }
 
     #[Test]
     public function aJweForAnotherRecipientCannotBeDecrypted(): void
     {
         $intended = self::key(KeyEncryptionAlgorithm::EcdhEs, ContentEncryptionAlgorithm::A128Gcm);
-        $other = (new WebTokenKeyGenerator())->generateEncryptionKey(KeyEncryptionAlgorithm::EcdhEs, ContentEncryptionAlgorithm::A128Gcm, (string) $intended->keyId());
-        $token = (new WebTokenJweEncrypter())->encrypt('secret', $intended->toPublic(), KeyEncryptionAlgorithm::EcdhEs, ContentEncryptionAlgorithm::A128Gcm);
+        $other = new WebTokenKeyGenerator()->generateEncryptionKey(KeyEncryptionAlgorithm::EcdhEs, ContentEncryptionAlgorithm::A128Gcm, (string) $intended->keyId());
+        $token = new WebTokenJweEncrypter()->encrypt('secret', $intended->toPublic(), KeyEncryptionAlgorithm::EcdhEs, ContentEncryptionAlgorithm::A128Gcm);
 
         $this->expectException(DecryptionFailedException::class);
 
-        (new WebTokenJweDecrypter())->decrypt($token, new JwkSet($other), [KeyEncryptionAlgorithm::EcdhEs], [ContentEncryptionAlgorithm::A128Gcm]);
+        new WebTokenJweDecrypter()->decrypt($token, new JwkSet($other), [KeyEncryptionAlgorithm::EcdhEs], [ContentEncryptionAlgorithm::A128Gcm]);
     }
 
     /**
@@ -91,13 +91,13 @@ final class EncryptionTest extends TestCase
     #[Test]
     public function itSupportsNestedSignedThenEncryptedJwts(): void
     {
-        $signingKey = (new WebTokenKeyGenerator())->generateSigningKey(SignatureAlgorithm::PS256);
+        $signingKey = new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::PS256);
         $encryptionKey = self::key(KeyEncryptionAlgorithm::RsaOaep, ContentEncryptionAlgorithm::A128CbcHs256);
-        $jws = (new WebTokenJwsSigner())->sign('{"sub":"alice"}', $signingKey, SignatureAlgorithm::PS256, ['typ' => 'JWT']);
+        $jws = new WebTokenJwsSigner()->sign('{"sub":"alice"}', $signingKey, SignatureAlgorithm::PS256, ['typ' => 'JWT']);
 
-        $jwe = (new WebTokenJweEncrypter())->encrypt($jws, $encryptionKey->toPublic(), KeyEncryptionAlgorithm::RsaOaep, ContentEncryptionAlgorithm::A128CbcHs256, ['cty' => 'JWT']);
-        $decrypted = (new WebTokenJweDecrypter())->decrypt($jwe, new JwkSet($encryptionKey), [KeyEncryptionAlgorithm::RsaOaep], [ContentEncryptionAlgorithm::A128CbcHs256]);
-        $verified = (new WebTokenJwsVerifier())->verify($decrypted->plaintext, new JwkSet($signingKey->toPublic()), [SignatureAlgorithm::PS256]);
+        $jwe = new WebTokenJweEncrypter()->encrypt($jws, $encryptionKey->toPublic(), KeyEncryptionAlgorithm::RsaOaep, ContentEncryptionAlgorithm::A128CbcHs256, ['cty' => 'JWT']);
+        $decrypted = new WebTokenJweDecrypter()->decrypt($jwe, new JwkSet($encryptionKey), [KeyEncryptionAlgorithm::RsaOaep], [ContentEncryptionAlgorithm::A128CbcHs256]);
+        $verified = new WebTokenJwsVerifier()->verify($decrypted->plaintext, new JwkSet($signingKey->toPublic()), [SignatureAlgorithm::PS256]);
 
         self::assertTrue($decrypted->isNestedJwt());
         self::assertSame(['sub' => 'alice'], $verified->claims());
@@ -111,13 +111,13 @@ final class EncryptionTest extends TestCase
 
         $this->expectException(JoseOperationFailedException::class);
 
-        (new WebTokenJweEncrypter())->encrypt('secret', $brokenKey, KeyEncryptionAlgorithm::EcdhEs, ContentEncryptionAlgorithm::A256Gcm);
+        new WebTokenJweEncrypter()->encrypt('secret', $brokenKey, KeyEncryptionAlgorithm::EcdhEs, ContentEncryptionAlgorithm::A256Gcm);
     }
 
     private static function key(KeyEncryptionAlgorithm $algorithm, ContentEncryptionAlgorithm $contentAlgorithm): Jwk
     {
         $cacheKey = $algorithm === KeyEncryptionAlgorithm::Direct ? 'dir-' . $contentAlgorithm->keySize() : $algorithm->value;
 
-        return self::$keys[$cacheKey] ??= (new WebTokenKeyGenerator())->generateEncryptionKey($algorithm, $contentAlgorithm);
+        return self::$keys[$cacheKey] ??= new WebTokenKeyGenerator()->generateEncryptionKey($algorithm, $contentAlgorithm);
     }
 }

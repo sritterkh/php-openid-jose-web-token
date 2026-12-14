@@ -61,7 +61,7 @@ final class SignatureTest extends TestCase
     {
         $key = Jwk::fromArray(self::RFC7515_ES256_KEY)->toPublic();
 
-        $verified = (new WebTokenJwsVerifier())->verify(self::RFC7515_ES256_JWS, new JwkSet($key), [SignatureAlgorithm::ES256]);
+        $verified = new WebTokenJwsVerifier()->verify(self::RFC7515_ES256_JWS, new JwkSet($key), [SignatureAlgorithm::ES256]);
 
         self::assertSame('joe', $verified->claims()['iss']);
     }
@@ -69,7 +69,7 @@ final class SignatureTest extends TestCase
     #[Test]
     public function itVerifiesTheRfc7515Hs256Example(): void
     {
-        $verified = (new WebTokenJwsVerifier())->verify(self::RFC7515_HS256_JWS, new JwkSet(Jwk::fromArray(self::RFC7515_HS256_KEY)), [SignatureAlgorithm::HS256]);
+        $verified = new WebTokenJwsVerifier()->verify(self::RFC7515_HS256_JWS, new JwkSet(Jwk::fromArray(self::RFC7515_HS256_KEY)), [SignatureAlgorithm::HS256]);
 
         self::assertSame(1300819380, $verified->claims()['exp']);
     }
@@ -79,8 +79,8 @@ final class SignatureTest extends TestCase
     {
         $key = Jwk::fromArray(self::RFC8037_ED25519_KEY);
 
-        $token = (new WebTokenJwsSigner())->sign('Example of Ed25519 signing', $key, SignatureAlgorithm::EdDSA);
-        $verified = (new WebTokenJwsVerifier())->verify(self::RFC8037_ED25519_JWS, new JwkSet($key->toPublic()), [SignatureAlgorithm::EdDSA]);
+        $token = new WebTokenJwsSigner()->sign('Example of Ed25519 signing', $key, SignatureAlgorithm::EdDSA);
+        $verified = new WebTokenJwsVerifier()->verify(self::RFC8037_ED25519_JWS, new JwkSet($key->toPublic()), [SignatureAlgorithm::EdDSA]);
 
         self::assertSame(self::RFC8037_ED25519_JWS, $token);
         self::assertSame('Example of Ed25519 signing', $verified->payload);
@@ -103,8 +103,8 @@ final class SignatureTest extends TestCase
         $key = self::key($algorithm);
         $verificationKey = $algorithm->isSymmetric() ? $key : $key->toPublic();
 
-        $token = (new WebTokenJwsSigner())->sign('{"sub":"alice"}', $key, $algorithm, ['typ' => 'JWT']);
-        $verified = (new WebTokenJwsVerifier())->verify($token, new JwkSet($verificationKey), [$algorithm]);
+        $token = new WebTokenJwsSigner()->sign('{"sub":"alice"}', $key, $algorithm, ['typ' => 'JWT']);
+        $verified = new WebTokenJwsVerifier()->verify($token, new JwkSet($verificationKey), [$algorithm]);
 
         self::assertSame(['sub' => 'alice'], $verified->claims());
         self::assertSame($key->keyId(), $verified->header['kid'] ?? null);
@@ -116,34 +116,34 @@ final class SignatureTest extends TestCase
     public function aTamperedPayloadIsRejectedForEveryAlgorithm(SignatureAlgorithm $algorithm): void
     {
         $key = self::key($algorithm);
-        [$header, , $signature] = explode('.', (new WebTokenJwsSigner())->sign('{"admin":false}', $key, $algorithm));
+        [$header, , $signature] = explode('.', new WebTokenJwsSigner()->sign('{"admin":false}', $key, $algorithm));
         $tampered = $header . '.' . Base64Url::encode('{"admin":true}') . '.' . $signature;
 
         $this->expectException(SignatureVerificationFailedException::class);
 
-        (new WebTokenJwsVerifier())->verify($tampered, new JwkSet($algorithm->isSymmetric() ? $key : $key->toPublic()), [$algorithm]);
+        new WebTokenJwsVerifier()->verify($tampered, new JwkSet($algorithm->isSymmetric() ? $key : $key->toPublic()), [$algorithm]);
     }
 
     #[Test]
     public function aSignatureOfAnotherKeyIsRejected(): void
     {
-        $token = (new WebTokenJwsSigner())->sign('{}', self::key(SignatureAlgorithm::ES256), SignatureAlgorithm::ES256, ['kid' => 'k']);
-        $otherKey = (new WebTokenKeyGenerator())->generateSigningKey(SignatureAlgorithm::ES256, 'k');
+        $token = new WebTokenJwsSigner()->sign('{}', self::key(SignatureAlgorithm::ES256), SignatureAlgorithm::ES256, ['kid' => 'k']);
+        $otherKey = new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::ES256, 'k');
 
         $this->expectException(SignatureVerificationFailedException::class);
 
-        (new WebTokenJwsVerifier())->verify($token, new JwkSet($otherKey->toPublic()), [SignatureAlgorithm::ES256]);
+        new WebTokenJwsVerifier()->verify($token, new JwkSet($otherKey->toPublic()), [SignatureAlgorithm::ES256]);
     }
 
     #[Test]
     public function malformedSignaturesAreVerificationFailuresNotErrors(): void
     {
-        $token = (new WebTokenJwsSigner())->sign('{}', self::key(SignatureAlgorithm::ES256), SignatureAlgorithm::ES256);
+        $token = new WebTokenJwsSigner()->sign('{}', self::key(SignatureAlgorithm::ES256), SignatureAlgorithm::ES256);
         $truncated = substr($token, 0, (int) strrpos($token, '.')) . '.' . Base64Url::encode('short');
 
         $this->expectException(SignatureVerificationFailedException::class);
 
-        (new WebTokenJwsVerifier())->verify($truncated, new JwkSet(self::key(SignatureAlgorithm::ES256)->toPublic()), [SignatureAlgorithm::ES256]);
+        new WebTokenJwsVerifier()->verify($truncated, new JwkSet(self::key(SignatureAlgorithm::ES256)->toPublic()), [SignatureAlgorithm::ES256]);
     }
 
     /**
@@ -155,11 +155,11 @@ final class SignatureTest extends TestCase
     {
         $rsaPublic = self::key(SignatureAlgorithm::RS256)->toPublic();
         $publicKeyAsSecret = Jwk::fromArray(['kty' => 'oct', 'k' => Base64Url::encode((string) $rsaPublic->decodedMember('n'))]);
-        $forged = (new WebTokenJwsSigner())->sign('{"admin":true}', $publicKeyAsSecret, SignatureAlgorithm::HS256);
+        $forged = new WebTokenJwsSigner()->sign('{"admin":true}', $publicKeyAsSecret, SignatureAlgorithm::HS256);
 
         $this->expectException(KeyNotFoundException::class);
 
-        (new WebTokenJwsVerifier())->verify($forged, new JwkSet($rsaPublic), [SignatureAlgorithm::RS256, SignatureAlgorithm::HS256]);
+        new WebTokenJwsVerifier()->verify($forged, new JwkSet($rsaPublic), [SignatureAlgorithm::RS256, SignatureAlgorithm::HS256]);
     }
 
     private static function key(SignatureAlgorithm $algorithm): Jwk
@@ -167,11 +167,11 @@ final class SignatureTest extends TestCase
         if ($algorithm->keyType() === KeyType::Rsa) {
             // All RSA algorithms share one key without an "alg" restriction to keep the suite fast.
             return self::$keys['RSA'] ??= Jwk::fromArray(array_diff_key(
-                (new WebTokenKeyGenerator())->generateSigningKey(SignatureAlgorithm::RS256)->toArray(),
+                new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::RS256)->toArray(),
                 ['alg' => true],
             ));
         }
 
-        return self::$keys[$algorithm->value] ??= (new WebTokenKeyGenerator())->generateSigningKey($algorithm);
+        return self::$keys[$algorithm->value] ??= new WebTokenKeyGenerator()->generateSigningKey($algorithm);
     }
 }
