@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken;
+namespace Sritterkh\Jose\WebToken;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\Jws\AbstractJwsVerifier;
-use Authwerk\Jose\WebToken\Internal\AlgorithmMap;
-use Authwerk\Jose\WebToken\Internal\KeyConverter;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\Jws\AbstractJwsVerifier;
+use Sritterkh\Jose\WebToken\Internal\AlgorithmMap;
+use Sritterkh\Jose\WebToken\Internal\KeyConverter;
 use Throwable;
 
 /**

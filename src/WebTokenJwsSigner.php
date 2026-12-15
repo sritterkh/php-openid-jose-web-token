@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken;
+namespace Sritterkh\Jose\WebToken;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Exception\JoseOperationFailedException;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\Jws\AbstractJwsSigner;
-use Authwerk\Jose\WebToken\Internal\AlgorithmMap;
-use Authwerk\Jose\WebToken\Internal\KeyConverter;
 use Jose\Component\Signature\Algorithm\MacAlgorithm;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Exception\JoseOperationFailedException;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\Jws\AbstractJwsSigner;
+use Sritterkh\Jose\WebToken\Internal\AlgorithmMap;
+use Sritterkh\Jose\WebToken\Internal\KeyConverter;
 use Throwable;
 
 /**

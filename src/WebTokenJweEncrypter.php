@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken;
+namespace Sritterkh\Jose\WebToken;
 
-use Authwerk\Jose\Algorithm\ContentEncryptionAlgorithm;
-use Authwerk\Jose\Algorithm\KeyEncryptionAlgorithm;
-use Authwerk\Jose\Exception\JoseOperationFailedException;
-use Authwerk\Jose\Jwe\AbstractJweEncrypter;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\WebToken\Internal\AlgorithmMap;
-use Authwerk\Jose\WebToken\Internal\KeyConverter;
 use Jose\Component\Core\AlgorithmManager;
 use Jose\Component\Encryption\JWEBuilder;
 use Jose\Component\Encryption\Serializer\CompactSerializer;
+use Sritterkh\Jose\Algorithm\ContentEncryptionAlgorithm;
+use Sritterkh\Jose\Algorithm\KeyEncryptionAlgorithm;
+use Sritterkh\Jose\Exception\JoseOperationFailedException;
+use Sritterkh\Jose\Jwe\AbstractJweEncrypter;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\WebToken\Internal\AlgorithmMap;
+use Sritterkh\Jose\WebToken\Internal\KeyConverter;
 use Throwable;
 
 /**

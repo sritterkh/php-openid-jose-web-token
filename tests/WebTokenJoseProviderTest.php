@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken\Tests;
+namespace Sritterkh\Jose\WebToken\Tests;
 
-use Authwerk\Jose\WebToken\WebTokenJoseProvider;
-use Authwerk\Jose\WebToken\WebTokenJweDecrypter;
-use Authwerk\Jose\WebToken\WebTokenJweEncrypter;
-use Authwerk\Jose\WebToken\WebTokenJwsSigner;
-use Authwerk\Jose\WebToken\WebTokenJwsVerifier;
-use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\WebToken\WebTokenJoseProvider;
+use Sritterkh\Jose\WebToken\WebTokenJweDecrypter;
+use Sritterkh\Jose\WebToken\WebTokenJweEncrypter;
+use Sritterkh\Jose\WebToken\WebTokenJwsSigner;
+use Sritterkh\Jose\WebToken\WebTokenJwsVerifier;
+use Sritterkh\Jose\WebToken\WebTokenKeyGenerator;
 
 #[CoversClass(WebTokenJoseProvider::class)]
 final class WebTokenJoseProviderTest extends TestCase

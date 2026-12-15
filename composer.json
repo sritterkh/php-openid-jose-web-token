@@ -1,6 +1,6 @@
 {
-    "name": "authwerk/jose-web-token",
-    "description": "JOSE backend for Authwerk based on web-token/jwt-library.",
+    "name": "sritterkh/jose-web-token",
+    "description": "JOSE backend for sritterkh/jose based on web-token/jwt-library.",
     "license": "MIT",
     "type": "library",
     "keywords": [
@@ -13,20 +13,20 @@
     ],
     "authors": [
         {
-            "name": "Authwerk contributors",
-            "homepage": "https://github.com/authwerk/authwerk/graphs/contributors"
+            "name": "php-oauth-oidc contributors",
+            "homepage": "https://github.com/sritterkh/php-oauth-oidc/graphs/contributors"
         }
     ],
-    "homepage": "https://github.com/authwerk/authwerk",
+    "homepage": "https://github.com/sritterkh/php-oauth-oidc",
     "support": {
-        "issues": "https://github.com/authwerk/authwerk/issues",
-        "source": "https://github.com/authwerk/authwerk",
-        "security": "https://github.com/authwerk/authwerk/security/policy"
+        "issues": "https://github.com/sritterkh/php-oauth-oidc/issues",
+        "source": "https://github.com/sritterkh/php-oauth-oidc",
+        "security": "https://github.com/sritterkh/php-oauth-oidc/security/policy"
     },
     "require": {
         "php": ">=8.4",
         "ext-openssl": "*",
-        "authwerk/jose": "self.version",
+        "sritterkh/jose": "self.version",
         "spomky-labs/aes-key-wrap": "^7.0",
         "web-token/jwt-library": "^4.3"
     },
@@ -40,12 +40,12 @@
     "minimum-stability": "stable",
     "autoload": {
         "psr-4": {
-            "Authwerk\\Jose\\WebToken\\": "src/"
+            "Sritterkh\\Jose\\WebToken\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Authwerk\\Jose\\WebToken\\Tests\\": "tests/"
+            "Sritterkh\\Jose\\WebToken\\Tests\\": "tests/"
         }
     },
     "config": {

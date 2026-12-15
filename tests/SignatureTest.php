@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken\Tests;
+namespace Sritterkh\Jose\WebToken\Tests;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Exception\KeyNotFoundException;
-use Authwerk\Jose\Exception\SignatureVerificationFailedException;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\Jwk\JwkSet;
-use Authwerk\Jose\Jwk\KeyType;
-use Authwerk\Jose\Serialization\Base64Url;
-use Authwerk\Jose\WebToken\Internal\AlgorithmMap;
-use Authwerk\Jose\WebToken\Internal\KeyConverter;
-use Authwerk\Jose\WebToken\WebTokenJwsSigner;
-use Authwerk\Jose\WebToken\WebTokenJwsVerifier;
-use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Exception\KeyNotFoundException;
+use Sritterkh\Jose\Exception\SignatureVerificationFailedException;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\Jwk\JwkSet;
+use Sritterkh\Jose\Jwk\KeyType;
+use Sritterkh\Jose\Serialization\Base64Url;
+use Sritterkh\Jose\WebToken\Internal\AlgorithmMap;
+use Sritterkh\Jose\WebToken\Internal\KeyConverter;
+use Sritterkh\Jose\WebToken\WebTokenJwsSigner;
+use Sritterkh\Jose\WebToken\WebTokenJwsVerifier;
+use Sritterkh\Jose\WebToken\WebTokenKeyGenerator;
 
 #[CoversClass(WebTokenJwsSigner::class)]
 #[CoversClass(WebTokenJwsVerifier::class)]

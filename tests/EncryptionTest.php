@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken\Tests;
+namespace Sritterkh\Jose\WebToken\Tests;
 
-use Authwerk\Jose\Algorithm\ContentEncryptionAlgorithm;
-use Authwerk\Jose\Algorithm\KeyEncryptionAlgorithm;
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Exception\DecryptionFailedException;
-use Authwerk\Jose\Exception\JoseOperationFailedException;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\Jwk\JwkSet;
-use Authwerk\Jose\Serialization\Base64Url;
-use Authwerk\Jose\Serialization\TokenFormat;
-use Authwerk\Jose\WebToken\Internal\AlgorithmMap;
-use Authwerk\Jose\WebToken\Internal\KeyConverter;
-use Authwerk\Jose\WebToken\WebTokenJweDecrypter;
-use Authwerk\Jose\WebToken\WebTokenJweEncrypter;
-use Authwerk\Jose\WebToken\WebTokenJwsSigner;
-use Authwerk\Jose\WebToken\WebTokenJwsVerifier;
-use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\ContentEncryptionAlgorithm;
+use Sritterkh\Jose\Algorithm\KeyEncryptionAlgorithm;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Exception\DecryptionFailedException;
+use Sritterkh\Jose\Exception\JoseOperationFailedException;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\Jwk\JwkSet;
+use Sritterkh\Jose\Serialization\Base64Url;
+use Sritterkh\Jose\Serialization\TokenFormat;
+use Sritterkh\Jose\WebToken\Internal\AlgorithmMap;
+use Sritterkh\Jose\WebToken\Internal\KeyConverter;
+use Sritterkh\Jose\WebToken\WebTokenJweDecrypter;
+use Sritterkh\Jose\WebToken\WebTokenJweEncrypter;
+use Sritterkh\Jose\WebToken\WebTokenJwsSigner;
+use Sritterkh\Jose\WebToken\WebTokenJwsVerifier;
+use Sritterkh\Jose\WebToken\WebTokenKeyGenerator;
 
 #[CoversClass(WebTokenJweEncrypter::class)]
 #[CoversClass(WebTokenJweDecrypter::class)]

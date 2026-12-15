@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken\Tests;
+namespace Sritterkh\Jose\WebToken\Tests;
 
-use Authwerk\Jose\Algorithm\ContentEncryptionAlgorithm;
-use Authwerk\Jose\Algorithm\KeyEncryptionAlgorithm;
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Jwk\JwkSet;
-use Authwerk\Jose\Jwk\KeySelector;
-use Authwerk\Jose\Jwk\KeyType;
-use Authwerk\Jose\WebToken\Internal\KeyConverter;
-use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\ContentEncryptionAlgorithm;
+use Sritterkh\Jose\Algorithm\KeyEncryptionAlgorithm;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Jwk\JwkSet;
+use Sritterkh\Jose\Jwk\KeySelector;
+use Sritterkh\Jose\Jwk\KeyType;
+use Sritterkh\Jose\WebToken\Internal\KeyConverter;
+use Sritterkh\Jose\WebToken\WebTokenKeyGenerator;
 
 #[CoversClass(WebTokenKeyGenerator::class)]
 #[CoversClass(KeyConverter::class)]

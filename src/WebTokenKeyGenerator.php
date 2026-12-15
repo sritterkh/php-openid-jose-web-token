@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken;
+namespace Sritterkh\Jose\WebToken;
 
-use Authwerk\Jose\Algorithm\ContentEncryptionAlgorithm;
-use Authwerk\Jose\Algorithm\KeyEncryptionAlgorithm;
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Exception\JoseOperationFailedException;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\Jwk\KeyGenerator;
-use Authwerk\Jose\Jwk\KeyType;
-use Authwerk\Jose\WebToken\Internal\KeyConverter;
 use Closure;
 use InvalidArgumentException;
 use Jose\Component\Core\JWK as WebTokenJwk;
 use Jose\Component\KeyManagement\JWKFactory;
+use Sritterkh\Jose\Algorithm\ContentEncryptionAlgorithm;
+use Sritterkh\Jose\Algorithm\KeyEncryptionAlgorithm;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Exception\JoseOperationFailedException;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\Jwk\KeyGenerator;
+use Sritterkh\Jose\Jwk\KeyType;
+use Sritterkh\Jose\WebToken\Internal\KeyConverter;
 use Throwable;
 
 /**

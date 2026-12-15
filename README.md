@@ -1,26 +1,26 @@
-# authwerk/jose-web-token
+# sritterkh/jose-web-token
 
-**JOSE backend for Authwerk based on [web-token/jwt-library](https://github.com/web-token/jwt-framework).**
+**JOSE backend for php-oauth-oidc based on [web-token/jwt-library](https://github.com/web-token/jwt-framework).**
 
-[![CI](https://github.com/authwerk/authwerk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/authwerk/authwerk/actions/workflows/ci.yml)
-[![Coverage](https://codecov.io/gh/authwerk/authwerk/graph/badge.svg?flag=jose-web-token)](https://codecov.io/gh/authwerk/authwerk?flags[0]=jose-web-token)
-[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](https://github.com/authwerk/authwerk/blob/main/phpstan.neon.dist)
-[![Packagist Version](https://img.shields.io/packagist/v/authwerk/jose-web-token.svg)](https://packagist.org/packages/authwerk/jose-web-token)
-[![Downloads](https://img.shields.io/packagist/dt/authwerk/jose-web-token.svg)](https://packagist.org/packages/authwerk/jose-web-token)
-[![PHP](https://img.shields.io/packagist/dependency-v/authwerk/jose-web-token/php.svg)](https://packagist.org/packages/authwerk/jose-web-token)
-[![License](https://img.shields.io/packagist/l/authwerk/jose-web-token.svg)](LICENSE)
+[![CI](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/sritterkh/php-oauth-oidc/graph/badge.svg?flag=jose-web-token)](https://codecov.io/gh/sritterkh/php-oauth-oidc?flags[0]=jose-web-token)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](https://github.com/sritterkh/php-oauth-oidc/blob/main/phpstan.neon.dist)
+[![Packagist Version](https://img.shields.io/packagist/v/sritterkh/jose-web-token.svg)](https://packagist.org/packages/sritterkh/jose-web-token)
+[![Downloads](https://img.shields.io/packagist/dt/sritterkh/jose-web-token.svg)](https://packagist.org/packages/sritterkh/jose-web-token)
+[![PHP](https://img.shields.io/packagist/dependency-v/sritterkh/jose-web-token/php.svg)](https://packagist.org/packages/sritterkh/jose-web-token)
+[![License](https://img.shields.io/packagist/l/sritterkh/jose-web-token.svg)](LICENSE)
 
-Part of [Authwerk](https://github.com/authwerk/authwerk). Implements the contracts of
-[`authwerk/jose`](https://github.com/authwerk/jose) with web-token, the only PHP library covering JWE completely.
+Part of [php-oauth-oidc](https://github.com/sritterkh/php-oauth-oidc). Implements the contracts of
+[`sritterkh/jose`](https://github.com/sritterkh/php-jose) with web-token, the only PHP library covering JWE completely.
 
 > [!NOTE]
-> This is a read-only split of the Authwerk monorepository. Please open issues and pull requests
-> [there](https://github.com/authwerk/authwerk).
+> This is a read-only split of the php-oauth-oidc monorepository. Please open issues and pull requests
+> [there](https://github.com/sritterkh/php-oauth-oidc).
 
 ## Installation
 
 ```bash
-composer require authwerk/jose-web-token
+composer require sritterkh/jose-web-token
 ```
 
 Requires the `openssl` extension. Install `sodium` for EdDSA/Ed25519 and X25519, and `gmp` for fast elliptic curve
@@ -29,8 +29,8 @@ operations.
 ## Usage
 
 ```php
-use Authwerk\Jose\WebToken\WebTokenJoseProvider;
-use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
+use Sritterkh\Jose\WebToken\WebTokenJoseProvider;
+use Sritterkh\Jose\WebToken\WebTokenKeyGenerator;
 
 $jose = new WebTokenJoseProvider();
 
@@ -39,7 +39,7 @@ $jose = new WebTokenJoseProvider(new WebTokenKeyGenerator(rsaKeySize: 3072, keyA
 ```
 
 The provider is stateless and can be shared by any number of OAuth/OIDC clients. See the
-[`authwerk/jose` documentation](https://github.com/authwerk/jose#usage) for signing, verification and encryption.
+[`sritterkh/jose` documentation](https://github.com/sritterkh/php-jose#usage) for signing, verification and encryption.
 
 ## Supported algorithms
 

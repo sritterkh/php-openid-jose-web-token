@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken;
+namespace Sritterkh\Jose\WebToken;
 
-use Authwerk\Jose\JoseProvider;
-use Authwerk\Jose\Jwe\JweDecrypter;
-use Authwerk\Jose\Jwe\JweEncrypter;
-use Authwerk\Jose\Jwk\KeyGenerator;
-use Authwerk\Jose\Jws\JwsSigner;
-use Authwerk\Jose\Jws\JwsVerifier;
+use Sritterkh\Jose\JoseProvider;
+use Sritterkh\Jose\Jwe\JweDecrypter;
+use Sritterkh\Jose\Jwe\JweEncrypter;
+use Sritterkh\Jose\Jwk\KeyGenerator;
+use Sritterkh\Jose\Jws\JwsSigner;
+use Sritterkh\Jose\Jws\JwsVerifier;
 
 /**
  * {@see JoseProvider} backed by web-token/jwt-library. Stateless and safe to share between clients.

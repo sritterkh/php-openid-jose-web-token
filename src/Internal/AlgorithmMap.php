@@ -2,11 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\Jose\WebToken\Internal;
+namespace Sritterkh\Jose\WebToken\Internal;
 
-use Authwerk\Jose\Algorithm\ContentEncryptionAlgorithm;
-use Authwerk\Jose\Algorithm\KeyEncryptionAlgorithm;
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
 use Jose\Component\Encryption\Algorithm\ContentEncryption;
 use Jose\Component\Encryption\Algorithm\ContentEncryptionAlgorithm as WebTokenContentEncryptionAlgorithm;
 use Jose\Component\Encryption\Algorithm\KeyEncryption;
@@ -14,11 +11,14 @@ use Jose\Component\Encryption\Algorithm\KeyEncryptionAlgorithm as WebTokenKeyEnc
 use Jose\Component\Signature\Algorithm;
 use Jose\Component\Signature\Algorithm\MacAlgorithm;
 use Jose\Component\Signature\Algorithm\SignatureAlgorithm as WebTokenSignatureAlgorithm;
+use Sritterkh\Jose\Algorithm\ContentEncryptionAlgorithm;
+use Sritterkh\Jose\Algorithm\KeyEncryptionAlgorithm;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
 
 /**
- * Maps Authwerk algorithm enums to web-token algorithm implementations.
+ * Maps the algorithm enums of sritterkh/jose to web-token algorithm implementations.
  *
- * Only algorithms listed in the Authwerk enums can ever be instantiated, so "none", "RSA1_5" and PBES2 are
+ * Only algorithms listed in these enums can ever be instantiated, so "none", "RSA1_5" and PBES2 are
  * unreachable through this adapter.
  *
  * @internal
