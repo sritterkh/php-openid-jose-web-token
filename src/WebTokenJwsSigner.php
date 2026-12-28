@@ -21,7 +21,7 @@ final class WebTokenJwsSigner extends AbstractJwsSigner
     protected function createSignature(string $signingInput, Jwk $key, SignatureAlgorithm $algorithm): string
     {
         try {
-            $implementation = AlgorithmMap::signature($algorithm);
+            $implementation = AlgorithmMap::signing($algorithm);
             $webTokenKey = KeyConverter::toWebToken($key);
 
             return $implementation instanceof MacAlgorithm

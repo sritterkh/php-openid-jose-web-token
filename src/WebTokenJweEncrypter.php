@@ -27,13 +27,12 @@ final class WebTokenJweEncrypter extends AbstractJweEncrypter
         $contentAlgorithm = ContentEncryptionAlgorithm::fromHeader($header);
 
         try {
-            $builder = new JWEBuilder(new AlgorithmManager([
-                AlgorithmMap::keyEncryption($algorithm),
-                AlgorithmMap::contentEncryption($contentAlgorithm),
-            ]));
+            $builder = new JWEBuilder(
+                new AlgorithmManager([AlgorithmMap::keyEncryption($algorithm)]),
+                new AlgorithmManager([AlgorithmMap::contentEncryption($contentAlgorithm)]),
+            );
 
             $jwe = $builder
-                ->create()
                 ->withPayload($plaintext)
                 ->withSharedProtectedHeader($header)
                 ->addRecipient(KeyConverter::toWebTokenForEncryption($recipientKey, $algorithm))

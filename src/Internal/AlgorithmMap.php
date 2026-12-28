@@ -47,6 +47,16 @@ final class AlgorithmMap
         };
     }
 
+    /**
+     * The implementation that creates signatures. web-token refuses to sign with the polymorphic "EdDSA" since 5.0
+     * (RFC 9864 deprecates the identifier); for Ed25519 keys, its signature is exactly that of "Ed25519", so tokens
+     * for servers that only know "EdDSA" can still be issued.
+     */
+    public static function signing(SignatureAlgorithm $algorithm): WebTokenSignatureAlgorithm|MacAlgorithm
+    {
+        return $algorithm === SignatureAlgorithm::EdDSA ? new Algorithm\Ed25519() : self::signature($algorithm);
+    }
+
     public static function keyEncryption(KeyEncryptionAlgorithm $algorithm): WebTokenKeyEncryptionAlgorithm
     {
         return match ($algorithm) {

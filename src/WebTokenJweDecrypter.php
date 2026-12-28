@@ -28,17 +28,14 @@ final class WebTokenJweDecrypter extends AbstractJweDecrypter
     ): ?string {
         try {
             // The algorithm manager only contains the two algorithms the caller allowed and the header names.
-            $decrypter = new JWEDecrypter(new AlgorithmManager([
-                AlgorithmMap::keyEncryption($algorithm),
-                AlgorithmMap::contentEncryption($contentAlgorithm),
-            ]));
+            $decrypter = new JWEDecrypter(
+                new AlgorithmManager([AlgorithmMap::keyEncryption($algorithm)]),
+                new AlgorithmManager([AlgorithmMap::contentEncryption($contentAlgorithm)]),
+            );
 
-            $jwe = new CompactSerializer()->unserialize($token);
-            if (!$decrypter->decryptUsingKey($jwe, KeyConverter::toWebTokenForEncryption($key, $algorithm), 0)) {
-                return null;
-            }
+            $result = $decrypter->decrypt(new CompactSerializer()->unserialize($token), KeyConverter::toWebTokenForEncryption($key, $algorithm), 0);
 
-            return $jwe->getPayload();
+            return $result->isDecrypted() ? $result->getJwe()->getPayload() : null;
         } catch (Throwable) {
             return null;
         }
