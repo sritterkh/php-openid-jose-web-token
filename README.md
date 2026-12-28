@@ -1,21 +1,21 @@
 # sritterkh/jose-web-token
 
-**JOSE backend for php-oauth-oidc based on [web-token/jwt-library](https://github.com/web-token/jwt-framework).**
+**JOSE backend for php-openid based on [web-token/jwt-library](https://github.com/web-token/jwt-framework).**
 
-[![CI](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml)
-[![Coverage](https://codecov.io/gh/sritterkh/php-oauth-oidc/graph/badge.svg?flag=jose-web-token)](https://codecov.io/gh/sritterkh/php-oauth-oidc?flags[0]=jose-web-token)
-[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](https://github.com/sritterkh/php-oauth-oidc/blob/main/phpstan.neon.dist)
+[![CI](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/sritterkh/php-openid/graph/badge.svg?flag=jose-web-token)](https://codecov.io/gh/sritterkh/php-openid?flags[0]=jose-web-token)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](https://github.com/sritterkh/php-openid/blob/main/phpstan.neon.dist)
 [![Packagist Version](https://img.shields.io/packagist/v/sritterkh/jose-web-token.svg)](https://packagist.org/packages/sritterkh/jose-web-token)
 [![Downloads](https://img.shields.io/packagist/dt/sritterkh/jose-web-token.svg)](https://packagist.org/packages/sritterkh/jose-web-token)
 [![PHP](https://img.shields.io/packagist/dependency-v/sritterkh/jose-web-token/php.svg)](https://packagist.org/packages/sritterkh/jose-web-token)
 [![License](https://img.shields.io/packagist/l/sritterkh/jose-web-token.svg)](LICENSE)
 
-Part of [php-oauth-oidc](https://github.com/sritterkh/php-oauth-oidc). Implements the contracts of
-[`sritterkh/jose`](https://github.com/sritterkh/php-jose) with web-token, the only PHP library covering JWE completely.
+Part of [php-openid](https://github.com/sritterkh/php-openid). Implements the contracts of
+[`sritterkh/jose`](https://github.com/sritterkh/php-openid-jose) with web-token, the only PHP library covering JWE completely.
 
 > [!NOTE]
-> This is a read-only split of the php-oauth-oidc monorepository. Please open issues and pull requests
-> [there](https://github.com/sritterkh/php-oauth-oidc).
+> This is a read-only split of the php-openid monorepository. Please open issues and pull requests
+> [there](https://github.com/sritterkh/php-openid).
 
 ## Installation
 
@@ -39,7 +39,7 @@ $jose = new WebTokenJoseProvider(new WebTokenKeyGenerator(rsaKeySize: 3072, keyA
 ```
 
 The provider is stateless and can be shared by any number of OAuth/OIDC clients. See the
-[`sritterkh/jose` documentation](https://github.com/sritterkh/php-jose#usage) for signing, verification and encryption.
+[`sritterkh/jose` documentation](https://github.com/sritterkh/php-openid-jose#usage) for signing, verification and encryption.
 
 ## Supported algorithms
 
