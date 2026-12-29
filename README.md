@@ -1,6 +1,6 @@
 # sritterkh/jose-web-token
 
-**JOSE backend for php-openid based on [web-token/jwt-library](https://github.com/web-token/jwt-framework).**
+JOSE backend for php-openid, based on [web-token/jwt-library](https://github.com/web-token/jwt-framework).
 
 [![CI](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/sritterkh/php-openid/graph/badge.svg?flag=jose-web-token)](https://codecov.io/gh/sritterkh/php-openid?flags[0]=jose-web-token)
@@ -10,8 +10,9 @@
 [![PHP](https://img.shields.io/packagist/dependency-v/sritterkh/jose-web-token/php.svg)](https://packagist.org/packages/sritterkh/jose-web-token)
 [![License](https://img.shields.io/packagist/l/sritterkh/jose-web-token.svg)](LICENSE)
 
-Part of [php-openid](https://github.com/sritterkh/php-openid). Implements the contracts of
-[`sritterkh/jose`](https://github.com/sritterkh/php-openid-jose) with web-token, the only PHP library covering JWE completely.
+Part of [php-openid](https://github.com/sritterkh/php-openid). It implements the contracts of
+[`sritterkh/jose`](https://github.com/sritterkh/php-openid-jose) with web-token, which is the only PHP library with full
+JWE coverage.
 
 > [!NOTE]
 > This is a read-only split of the php-openid monorepository. Please open issues and pull requests
@@ -38,7 +39,7 @@ $jose = new WebTokenJoseProvider();
 $jose = new WebTokenJoseProvider(new WebTokenKeyGenerator(rsaKeySize: 3072, keyAgreementCurve: 'X25519'));
 ```
 
-The provider is stateless and can be shared by any number of OAuth/OIDC clients. See the
+The provider is stateless; any number of OAuth/OIDC clients can share one instance. See the
 [`sritterkh/jose` documentation](https://github.com/sritterkh/php-openid-jose#usage) for signing, verification and encryption.
 
 ## Supported algorithms
@@ -49,8 +50,7 @@ The provider is stateless and can be shared by any number of OAuth/OIDC clients.
 | Key management | RSA-OAEP, RSA-OAEP-256, ECDH-ES (+A128KW/A192KW/A256KW), A128KW/A192KW/A256KW, A128GCMKW/A192GCMKW/A256GCMKW, dir |
 | Content encryption | A128CBC-HS256, A192CBC-HS384, A256CBC-HS512, A128GCM, A192GCM, A256GCM |
 
-Every combination is covered by round-trip tests; signatures are additionally checked against the examples of RFC 7515
-and RFC 8037.
+Every combination has a round-trip test. Signatures are also checked against the examples in RFC 7515 and RFC 8037.
 
 ## License
 
